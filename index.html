@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales & Balance Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+        
+      <h2>Sales & Balance Form</h2>
+
+      <div id="formChoice" class="btn-group">
+        <button onclick="showForm('New Sale')">New Sale</button>
+        <button onclick="showForm('Balance Form')">Balance Form</button>
+      </div>
+
+      <div id="formSection" class="form-section">
+        <div class="form-header">
+          <h3 id="formTitle"></h3>
+          <button
+            type="button"
+            class="back-icon-btn"
+            onclick="goBack()"
+            title="Go Back"
+          >
+            ← Back
+          </button>
+        </div>
+
+        <form id="mainForm">
+          <input type="hidden" id="formType" />
+
+          <!-- Balance Form -->
+          <div id="balanceFields" style="display: none">
+            <label>Order ID:</label>
+            <input
+              type="text"
+              id="orderId"
+              name="orderId"
+              placeholder="Enter Order ID"
+            />
+
+            <label>Date:</label>
+            <input type="date" id="balanceDate" name="balanceDate" />
+
+            <label>Account:</label>
+            <select id="account" name="account">
+              <option value="">-- Select Bank Account--</option>
+              <option value="IDFC Bank (with)">IDFC Bank (with)</option>
+              <option value="IDFC Bank (without)">IDFC Bank (without)</option>
+              <option value="Canara Bank">Canara Bank</option>
+            </select>
+
+            <label>Amount:</label>
+            <input
+              type="number"
+              id="balanceAmount"
+              name="balanceAmount"
+              placeholder="Enter Amount"
+            />
+
+            <label>Payment Ref. No.:</label>
+            <input
+              type="text"
+              id="balancePaymentRef"
+              name="balancePaymentRef"
+              placeholder="Enter Payment Reference Number"
+            />
+
+            <input type="submit" class="submit-btn" value="Submit" />
+          </div>
+
+          <!-- Sale Page 1 -->
+          <div id="saleFields" style="display: none">
+            <label>Customer Code & Phone Number:</label>
+            <input
+              type="text"
+              id="customerCode"
+              name="customerCode"
+              placeholder="Enter Customer Code & Phone Number"
+            />
+
+            <label>Date:</label>
+            <input type="date" id="saleDate" name="saleDate" />
+
+            <label>Bill Type:</label>
+            <select id="billType" name="billType">
+              <option value="">-- Select Bill Type --</option>
+              <option value="With Bill">With Bill</option>
+              <option value="Without Bill">Without Bill</option>
+            </select>
+
+            <label>Sale Done By:</label>
+            <select id="saleDoneBy" name="saleDoneBy">
+              <option value="">-- Select Name --</option>
+              <option value="Akash Parashar">Akash Parashar</option>
+              <option value="Divyanshu Tripathi">Divyanshu Tripathi</option>
+              <option value="Smruti Ranjan Nayak">Smruti Ranjan Nayak</option>
+              <option value="Mandeep Samal">Mandeep Samal</option>
+            </select>
+
+            <label>Shipping Cost:</label>
+            <input
+              type="number"
+              id="shippingCost"
+              name="shippingCost"
+              placeholder="Enter Shipping Cost"
+            />
+
+            <label>Amount Received:</label>
+            <input
+              type="number"
+              id="amountReceived"
+              name="amountReceived"
+              placeholder="Enter Amount Received"
+            />
+
+            <label>Payment Ref. No.:</label>
+            <input
+              type="text"
+              id="salePaymentRef"
+              name="salePaymentRef"
+              placeholder="Enter Payment Reference Number"
+            />
+
+            <label>Remarks:</label>
+            <input
+              type="text"
+              id="remarks"
+              name="remarks"
+              placeholder="Optional"
+            />
+
+            <button type="button" class="next-btn" onclick="goToProductPage()">
+              Next
+            </button>
+          </div>
+
+          <!-- Sale Page 2: Products -->
+          <div id="productPage" style="display: none">
+            <div class="product-header">
+              <label>Product Category</label>
+              <label>Product Name</label>
+              <label>Unit</label>
+              <label>Unit Price</label>
+              <label>Total Price</label>
+              <div></div>
+            </div>
+
+            <div id="productContainer"></div>
+
+            <button
+              type="button"
+              class="add-product-btn"
+              onclick="addProductRow()"
+            >
+              + Add Product (max 10)
+            </button>
+
+            <div class="note">
+              You can add up to 10 products. Fill category first to populate
+              product names.
+            </div>
+
+            <input type="submit" class="submit-btn" value="Submit" />
+            <button type="button" class="back-btn" onclick="backToSalePage()">
+              Back
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
