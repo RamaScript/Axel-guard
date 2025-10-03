@@ -6,6 +6,7 @@ function showForm(type) {
   document.getElementById("formTitle").innerText = type;
   document.getElementById("formType").value = type;
   document.getElementById("formChoice").style.display = "none";
+  document.getElementById("welcomeCard").style.display = "none";
 
   document.getElementById("saleFields").style.display =
     type === "New Sale" ? "block" : "none";
@@ -18,6 +19,7 @@ function showForm(type) {
 function goBack() {
   document.getElementById("formSection").style.display = "none";
   document.getElementById("formChoice").style.display = "flex";
+  document.getElementById("welcomeCard").style.display = "block";
   document.getElementById("mainForm").reset();
   const container = document.getElementById("productContainer");
   container.innerHTML = "";
@@ -132,8 +134,8 @@ function calculatePrice(input) {
 
 // Show loading overlay
 function showLoading() {
-  const overlay = document.createElement("div");
-  overlay.id = "loadingOverlay";
+  const overlay = document.createElement('div');
+  overlay.id = 'loadingOverlay';
   overlay.innerHTML = `
     <div class="loading-content">
       <div class="spinner"></div>
@@ -146,7 +148,7 @@ function showLoading() {
 
 // Hide loading overlay
 function hideLoading() {
-  const overlay = document.getElementById("loadingOverlay");
+  const overlay = document.getElementById('loadingOverlay');
   if (overlay) {
     overlay.remove();
   }

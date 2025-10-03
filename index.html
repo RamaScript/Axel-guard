@@ -3,17 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sales & Balance Form</title>
+    <title>Sales & Balance Form - Axel-Guard</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="container">
-        
+      <!-- Welcome Card - Only visible on main menu -->
+      <div id="welcomeCard" class="welcome-card">
+        <div class="brand-header">
+          <h1 class="brand-name">Axel-Guard</h1>
+          <p class="brand-tagline">Advanced Fleet Safety & Monitoring Solutions</p>
+        </div>
+        <div class="welcome-content">
+          <h2 class="welcome-title">Welcome to Axel-Guard</h2>
+          <p class="welcome-description">
+            We provide cutting-edge vehicle safety systems designed to enhance both road safety and business efficiency. 
+            Our solutions are developed to meet the highest standards, ensuring reliability and top-tier performance.
+          </p>
+          <div class="welcome-features">
+            <div class="feature-item">
+              <span class="feature-icon">🛡️</span>
+              <span>Premium Quality Products</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🎯</span>
+              <span>Customized Solutions</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon">🔒</span>
+              <span>Secure Data Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <h2>Sales & Balance Form</h2>
 
       <div id="formChoice" class="btn-group">
-        <button onclick="showForm('New Sale')">New Sale</button>
-        <button onclick="showForm('Balance Form')">Balance Form</button>
+        <button onclick="showForm('New Sale')">
+          <span class="btn-icon">📦</span>
+          New Sale
+        </button>
+        <button onclick="showForm('Balance Form')">
+          <span class="btn-icon">💰</span>
+          Balance Form
+        </button>
       </div>
 
       <div id="formSection" class="form-section">
@@ -134,7 +168,7 @@
             />
 
             <button type="button" class="next-btn" onclick="goToProductPage()">
-              Next
+              Next →
             </button>
           </div>
 
@@ -166,12 +200,27 @@
 
             <input type="submit" class="submit-btn" value="Submit" />
             <button type="button" class="back-btn" onclick="backToSalePage()">
-              Back
+              ← Back
             </button>
           </div>
         </form>
       </div>
     </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>Axel-Guard</h3>
+          <p>Advanced Fleet Safety & Monitoring Solutions</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://axel-guard.com/" target="_blank" rel="noopener">Visit Our Website</a>
+          <span class="footer-divider">|</span>
+          <span>© 2025 Axel-Guard. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
 
     <script src="products.js"></script>
     <script src="config.js"></script>
